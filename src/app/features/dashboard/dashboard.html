@@ -1,0 +1,64 @@
+<div class="flex h-screen bg-gray-100">
+  <!-- Sidebar -->
+  <aside class="w-64 bg-gray-900 text-white shadow-lg hidden md:flex flex-col">
+    <div class="p-6 border-b border-gray-800">
+      <h1 class="text-2xl font-bold">MiniMarket</h1>
+      <p class="text-gray-400 text-sm">{{ currentUser?.username }}</p>
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <a routerLink="/dashboard" routerLinkActive="bg-blue-600"
+        class="block px-4 py-2 rounded hover:bg-gray-800 transition" [routerLinkActiveOptions]="{ exact: true }">
+        📊 Inicio
+      </a>
+      <a routerLink="/dashboard/pos" routerLinkActive="bg-blue-600"
+        class="block px-4 py-2 rounded hover:bg-gray-800 transition">
+        💳 Punto de Venta
+      </a>
+      <a routerLink="/dashboard/inventory" routerLinkActive="bg-blue-600"
+        class="block px-4 py-2 rounded hover:bg-gray-800 transition">
+        📦 Inventario
+      </a>
+      <a routerLink="/dashboard/alerts" routerLinkActive="bg-blue-600"
+        class="block px-4 py-2 rounded hover:bg-gray-800 transition">
+        ⚠️ Alertas
+      </a>
+
+      @if (isAdmin) {
+      <div class="border-t border-gray-800 mt-4 pt-4 space-y-2">
+        <a routerLink="/dashboard/orders" routerLinkActive="bg-blue-600"
+          class="block px-4 py-2 rounded hover:bg-gray-800 transition">
+          📋 Pedidos
+        </a>
+        <a routerLink="/dashboard/reports" routerLinkActive="bg-blue-600"
+          class="block px-4 py-2 rounded hover:bg-gray-800 transition">
+          📈 Reportes
+        </a>
+      </div>
+      }
+    </nav>
+
+    <div class="border-t border-gray-800 p-4">
+      <button (click)="logout()"
+        class="w-full px-4 py-2 bg-red-600 hover:bg-red-700 rounded transition text-sm font-semibold">
+        Cerrar Sesión
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col">
+    <!-- Header Mobile -->
+    <header class="bg-white shadow md:hidden flex items-center justify-between p-4">
+      <h1 class="text-xl font-bold">MiniMarket</h1>
+      <button (click)="toggleSidebar()" class="text-gray-600">
+        ☰
+      </button>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 overflow-auto p-4 md:p-8">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

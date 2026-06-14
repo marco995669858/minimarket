@@ -1,0 +1,67 @@
+<div>
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Dashboard</h1>
+
+  <!-- Stats Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <!-- Total Productos -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm">Total Productos</p>
+          <p class="text-3xl font-bold text-gray-900">{{ totalProducts }}</p>
+        </div>
+        <div class="text-4xl">📦</div>
+      </div>
+    </div>
+
+    <!-- Valor Total -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm">Valor Total Inventario</p>
+          <p class="text-3xl font-bold text-gray-900">${{ totalValue?.toFixed(2) }}</p>
+        </div>
+        <div class="text-4xl">💰</div>
+      </div>
+    </div>
+
+    <!-- Total Ventas -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm">Total Ventas</p>
+          <p class="text-3xl font-bold text-gray-900">${{ getTotalSales().toFixed(2) }}</p>
+        </div>
+        <div class="text-4xl">💳</div>
+      </div>
+    </div>
+
+    <!-- Transacciones -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-gray-600 text-sm">Transacciones</p>
+          <p class="text-3xl font-bold text-gray-900">{{ getSalesCount() }}</p>
+        </div>
+        <div class="text-4xl">✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerts -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Stock Bajo -->
+    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+      <h2 class="text-lg font-semibold text-yellow-900 mb-4">⚠️ Stock Bajo</h2>
+      <p class="text-3xl font-bold text-yellow-600">{{ lowStockCount.length }}</p>
+      <p class="text-sm text-yellow-700 mt-2">Productos con stock bajo</p>
+    </div>
+
+    <!-- Agotados -->
+    <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+      <h2 class="text-lg font-semibold text-red-900 mb-4">🚫 Agotados</h2>
+      <p class="text-3xl font-bold text-red-600">{{ outOfStockCount.length }}</p>
+      <p class="text-sm text-red-700 mt-2">Productos sin stock</p>
+    </div>
+  </div>
+</div>

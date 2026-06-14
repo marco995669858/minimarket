@@ -1,0 +1,108 @@
+<div>
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Pedidos a Proveedores</h1>
+    <button (click)="openDialog()"
+      class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold transition">
+      + Nuevo Pedido
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="w-full">
+      <thead class="bg-gray-100 border-b">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Producto</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Cantidad</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Proveedor</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Estado</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Fecha</th>
+          <th class="px-6 py-3 text-left text-sm font-semibold">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders; track $index) {
+        <tr class="border-b hover:bg-gray-50">
+          <td class="px-6 py-4 font-medium">{{ order.productName }}</td>
+          <td class="px-6 py-4">{{ order.quantity }}</td>
+          <td class="px-6 py-4">{{ order.provider }}</td>
+          <td class="px-6 py-4">
+            <span [ngClass]="{
+                'bg-yellow-100 text-yellow-800': order.status === 'pendiente',
+                'bg-green-100 text-green-800': order.status === 'completado',
+                'bg-red-100 text-red-800': order.status === 'cancelado'
+              }" class="px-2 py-1 rounded text-xs font-semibold">
+              {{ order.status | uppercase }}
+            </span>
+          </td>
+          <td class="px-6 py-4 text-sm">{{ order.createdAt | date: 'short' }}</td>
+          <td class="px-6 py-4">
+            <select [value]="order.status" (change)="updateStatus(order.id, $any($event.target).value)"
+              class="px-2 py-1 border border-gray-300 rounded text-sm">
+              <option value="pendiente">Pendiente</option>
+              <option value="completado">Completado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    @if (orders.length === 0) {
+    <div class="text-center py-12">
+      <p class="text-gray-600">No hay pedidos</p>
+    </div>
+    }
+  </div>
+
+  <!-- Dialog -->
+  <div *ngIf="isDialogOpen()" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-6">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Nuevo Pedido</h2>
+
+      <form class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Producto *</label>
+          <select [(ngModel)]="formData().productId" name="productId"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+            <option value="">Selecciona un producto</option>
+            @for (product of products; track $index) {
+            <option [value]="product.id">
+              {{ product.name }} (Stock: {{ product.quantity }})
+            </option>
+            }
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Cantidad *</label>
+          <input type="number" [(ngModel)]="formData().quantity" name="quantity" placeholder="12"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Proveedor</label>
+          <input type="text" [(ngModel)]="formData().provider" name="provider" placeholder="Nombre del proveedor"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Notas</label>
+          <textarea [(ngModel)]="formData().notes" name="notes" rows="2"
+            class="w-full px-3 py-2 border border-gray-300 rounded-lg"></textarea>
+        </div>
+
+        <div class="flex gap-3 pt-4">
+          <button type="button" (click)="closeDialog()"
+            class="flex-1 px-4 py-2 bg-gray-300 hover:bg-gray-400 text-gray-900 rounded-lg font-semibold">
+            Cancelar
+          </button>
+          <button type="button" (click)="createOrder()"
+            class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-semibold">
+            Crear Pedido
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

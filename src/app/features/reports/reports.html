@@ -1,0 +1,77 @@
+<div #reportContent>
+  <div class="flex justify-between items-center mb-8">
+    <h1 class="text-3xl font-bold text-gray-900">Reportes</h1>
+    <button (click)="exportPDF()"
+      class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold transition">
+      📄 Exportar PDF
+    </button>
+  </div>
+
+  <!-- Summary -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-2">Total Ventas</h2>
+      <p class="text-4xl font-bold text-blue-600">${{ totalSales?.toFixed(2) }}</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-2">Transacciones</h2>
+      <p class="text-4xl font-bold text-green-600">{{ salesCount }}</p>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">Ventas por Día</h2>
+      <div style="width: 100%; height: 300px;">
+        <!-- <ngx-echarts [options]="salesChartOptions"></ngx-echarts> -->
+         <div echarts [options]="salesChartOptions" class="h-96 w-full"></div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">Métodos de Pago</h2>
+      <div style="width: 100%; height: 300px;">
+        <!-- <ngx-echarts [options]="paymentChartOptions"></ngx-echarts> -->
+         <div echarts [options]="paymentChartOptions" class="h-96 w-full"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-lg shadow p-6 mb-8">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Top Productos</h2>
+    <div style="width: 100%; height: 300px;">
+      <!-- <ngx-echarts [options]="inventoryChartOptions"></ngx-echarts> -->
+       <div echarts [options]="inventoryChartOptions" class="h-96 w-full"></div>
+    </div>
+  </div>
+
+  <!-- Recent Sales -->
+  <div class="bg-white rounded-lg shadow p-6">
+    <h2 class="text-lg font-semibold text-gray-900 mb-4">Últimas Ventas</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="border-b bg-gray-50">
+          <tr>
+            <th class="px-4 py-2 text-left">Fecha</th>
+            <th class="px-4 py-2 text-left">Método</th>
+            <th class="px-4 py-2 text-left">Vendedor</th>
+            <th class="px-4 py-2 text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (sale of sales.slice(0, 10); track $index) {
+          <tr class="border-b">
+            <td class="px-4 py-2">{{ sale.createdAt | date: 'short' }}</td>
+            <td class="px-4 py-2">
+              {{ sale.paymentMethod === 'efectivo' ? 'Efectivo' : 'Billetera Digital' }}
+            </td>
+            <td class="px-4 py-2">{{ sale.vendedorName }}</td>
+            <td class="px-4 py-2 text-right font-semibold">${{ sale.total.toFixed(2) }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
